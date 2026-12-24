@@ -5,7 +5,7 @@ EAPI=8
 
 inherit optfeature xdg
 
-DESCRIPTION="Client for Dragon Quest Monsters: Joker"
+DESCRIPTION="Viewer for the models and music of Dragon Quest Monsters: Joker"
 HOMEPAGE="https://play.dqmj1.wiki"
 RELEASE="https://github.com/FantasmaGlad/playdqmj1-client/releases/download/v${PV}"
 SRC_URI="
