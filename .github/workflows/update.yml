@@ -71,6 +71,7 @@ jobs:
       contents: write # Push the tested commit to main.
       actions: write # Start the checks of this commit, then the copy to Codeberg.
       checks: read # Read the results of these checks.
+      statuses: write # State them on the commit: a branch protection ignores the runs started by hand.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

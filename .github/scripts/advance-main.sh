@@ -60,6 +60,14 @@ wait_for_checks() {
   fail "the checks of $1 are not finished, main stays as it is"
 }
 
+state_results() {
+  local name
+  for name in "${CHECKS[@]}"; do
+    gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$1" -f state=success -f context="$name" \
+      -f description="Read as successful in the run of this commit" > /dev/null
+  done
+}
+
 gh auth setup-git
 commit_patch
 commit=$(git rev-parse HEAD)
@@ -70,6 +78,7 @@ for workflow in ci.yml dependencies.yml; do
   gh workflow run "$workflow" --repo "$GITHUB_REPOSITORY" --ref "$branch"
 done
 wait_for_checks "$commit"
+state_results "$commit"
 git push --quiet origin HEAD:refs/heads/main || fail "main does not take $commit"
 gh workflow run mirror.yml --repo "$GITHUB_REPOSITORY" --ref main
 echo "main is at $commit: $message"
