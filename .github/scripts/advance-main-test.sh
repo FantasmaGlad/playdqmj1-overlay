@@ -32,6 +32,12 @@ case "$1" in
     git -C "$WORK/origin.git" rev-parse --verify --quiet "refs/heads/$7" >> "$WORK/calls"
     ;;
   api)
+    if [ "$2 ${3:-}" = "--method POST" ]; then
+      [ "$4" = "repos/FantasmaGlad/example/statuses/$(git -C "$WORK/origin.git" rev-parse "refs/heads/feat/v0.2.0")" ]
+      [ "$5 $6 $7 $9" = "-f state=success -f -f" ]
+      echo "${8#context=}" >> "$WORK/stated"
+      exit
+    fi
     [ "$2" = "repos/FantasmaGlad/example/commits/$(git -C "$WORK/origin.git" rev-parse "refs/heads/feat/v0.2.0")/check-runs?filter=latest&per_page=100" ]
     [ ! -e "$WORK/before-answer" ] || . "$WORK/before-answer"
     count=$(($(cat "$WORK/count") + 1))
@@ -58,6 +64,7 @@ runs() {
 create_repository() {
   rm -rf "$work/origin.git" "$work/clone" "$work"/answer-* "$work/before-answer"
   : > "$work/calls"
+  : > "$work/stated"
   echo 0 > "$work/count"
   git init --quiet --bare --initial-branch=main "$work/origin.git"
   git clone --quiet "$work/origin.git" "$work/clone" 2> /dev/null
@@ -87,6 +94,10 @@ refused() {
   [ "$status" = 1 ] && [[ "$output" == *"$1"* ]] && [ "$(at main)" = "$before" ] && ! at "$BRANCH" && ! grep -q mirror.yml "$work/calls"
 }
 
+unstated() {
+  [ ! -s "$work/stated" ]
+}
+
 check_advance() {
   create_repository
   change 'echo new > Casks/playdqmj1.rb'
@@ -97,6 +108,8 @@ check_advance() {
   check "it is one commit after the former main" test "$(at main~1)" = "$before"
   check "its author is the robot and its message is the expected one" test \
     "$(git -C "$work/origin.git" log -1 --format='%an %cn %B' main)" = "github-actions[bot] github-actions[bot] $MESSAGE"
+  check "the four results are stated on the commit" test "$(paste -s -d , "$work/stated")" = \
+    "ci result,dependency review,workflow-lint,CodeQL (actions)"
   check "the branch is gone" test -z "$(at "$BRANCH")"
   check "the checks run on the commit, the copy after main" test "$(grep -v ^api "$work/calls" | paste -s -d ' ')" = \
     "auth setup-git workflow run ci.yml --repo FantasmaGlad/example --ref $BRANCH $(at main) workflow run dependencies.yml --repo FantasmaGlad/example --ref $BRANCH $(at main) workflow run mirror.yml --repo FantasmaGlad/example --ref main $(at main)"
@@ -137,12 +150,14 @@ check_checks() {
     runs "ci result:$conclusion" "${good[@]}" > "$work/answer-last"
     run
     check "a check that ends with $conclusion stops the change" refused "a check of"
+    check "nothing is stated after $conclusion" unstated
   done
   create_repository
   change 'echo new > Casks/playdqmj1.rb'
   runs "ci result:success" "workflow-lint:success" "CodeQL (actions):success" > "$work/answer-last"
   run
   check "an absent check stops the change" refused "are not finished"
+  check "nothing is stated for an absent check" unstated
   create_repository
   runs "ci result:success:99" "${good[@]}" > "$work/answer-last"
   run

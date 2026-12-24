@@ -29,7 +29,7 @@ zizmor --persona auditor --offline .github
 | :--- | :--- | :--- |
 | `decide` | Compares the newest ebuild with the latest release of playdqmj1-client, refuses an older one | Read |
 | `write` | Admits both archives of each version kept, then writes the ebuilds | Read |
-| `commit` | Commits them to a branch, starts `ci.yml` and `dependencies.yml` on it, waits, then advances `main` | Write |
+| `commit` | Commits them to a branch, starts `ci.yml` and `dependencies.yml` on it, waits, states their results on the commit, then advances `main` | Write |
 
 `admit-release.sh` admits an archive only if `SHA256SUMS` is signed by the release key, its checksum is exact and its attestation names `release.yml` of playdqmj1-client at the same tag. `ci.yml` admits it again and installs it on both architectures.
 
