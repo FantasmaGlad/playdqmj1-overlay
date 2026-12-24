@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>193235053+FantasmaGlad@users.noreply.github.com</email>
+		<name>FantasmaGlad</name>
+	</maintainer>
+	<upstream>
+		<bugs-to>https://github.com/FantasmaGlad/playdqmj1-client/issues</bugs-to>
+		<remote-id type="github">FantasmaGlad/playdqmj1-client</remote-id>
+	</upstream>
+</pkgmetadata>

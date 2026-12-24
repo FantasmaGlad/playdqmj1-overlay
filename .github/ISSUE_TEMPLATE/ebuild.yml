@@ -1,0 +1,25 @@
+name: Ebuild problem
+description: Portage cannot install, update or remove PlayDQMJ1. Never a vulnerability.
+labels: [bug]
+body:
+  - type: textarea
+    id: config
+    attributes:
+      label: emerge --info
+      description: Everything that `emerge --info games-rpg/playdqmj1-bin` prints.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Commands and output
+      description: What was typed, and everything that was printed after it.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong, and what was expected.
