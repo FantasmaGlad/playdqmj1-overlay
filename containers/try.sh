@@ -29,10 +29,9 @@ add_repository() {
 }
 
 install_dependencies() {
-  local plan
+  local plan refusal
   plan=$(emerge --pretend --quiet --getbinpkg --onlydeps "$PACKAGE") || fail "its dependencies have no solution: $plan"
-  ! grep -E '^\[ebuild .* (llvm-core/|media-libs/mesa|dev-lang/rust)' <<< "$plan" \
-    || fail "these dependencies have no binary package, the images of try.Containerfile are too old"
+  refusal=$(/overlay/containers/check-plan.sh <<< "$plan") || fail "$refusal"
   emerge --quiet --getbinpkg --onlydeps "$PACKAGE"
 }
 

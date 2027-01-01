@@ -30,10 +30,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: .github/scripts/admit-release-test.sh
-      - name: Test the scripts that write the ebuilds and advance main
+      - name: Test the scripts that write the ebuilds, check their plan and advance main
         run: |
           set -euo pipefail
           scripts/write-ebuild-test.sh
+          scripts/check-plan-test.sh
           .github/scripts/latest-release-test.sh
           .github/scripts/advance-main-test.sh
       - name: Require the ebuilds that the admitted releases give

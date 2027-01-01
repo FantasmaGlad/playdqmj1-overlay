@@ -12,6 +12,7 @@ The checks a pull request must pass here, with [gh](https://cli.github.com) sign
 .github/scripts/advance-main-test.sh
 .github/scripts/mirror-test.sh
 scripts/write-ebuild-test.sh
+scripts/check-plan-test.sh
 scripts/admit-ebuilds.sh
 git diff --exit-code
 git ls-files -z '*.sh' | xargs -0 shellcheck --external-sources
@@ -19,7 +20,7 @@ actionlint
 zizmor --persona auditor --offline .github
 ```
 
-`scripts/try-ebuild.sh` adds the overlay, runs `pkgcheck`, then installs, updates and removes the package in a Gentoo container, with Docker or Podman. The two images of `containers/try.Containerfile` are pinned and updated together: their tree must stay close to the binary packages that Gentoo serves.
+`scripts/try-ebuild.sh` adds the overlay, runs `pkgcheck`, then installs, updates and removes the package in a Gentoo container, with Docker or Podman. The two images of `containers/try.Containerfile` are pinned and updated together: their tree must stay close to the binary packages that Gentoo serves. `containers/check-plan.sh` refuses a dependency that would be built from its sources, but for the small ones that it names.
 
 ## A new version
 
