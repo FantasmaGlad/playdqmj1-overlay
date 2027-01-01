@@ -5,6 +5,8 @@ readonly SMALL=(
   'acct-group/[a-z0-9_-]+'
   'acct-user/[a-z0-9_-]+'
   'virtual/[A-Za-z0-9+_-]+'
+  'sys-apps/dbus'
+  'sys-auth/(elogind|polkit)'
   'x11-base/(xcb-proto|xorg-proto)'
   'x11-libs/(libX[A-Za-z0-9]+|libxcb|libxkbcommon|libxshmfence|libdrm|libpciaccess|xtrans)'
   'x11-misc/(compose-tables|xkeyboard-config)'

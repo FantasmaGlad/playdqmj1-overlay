@@ -27,8 +27,13 @@ for name in virtual/libudev-251-r2 acct-group/video-0-r3 x11-libs/libX11-1.8.12 
   dev-libs/wayland-1.24.0 media-libs/alsa-lib-1.2.14 media-libs/libglvnd-1.7.0 media-libs/vulkan-loader-1.4.321; do
   check "$name is small enough to be built" 0 "" "$(source_of "$name")"
 done
+check "the three packages that arm64 builds are small enough" 0 "" "$BINARY
+[ebuild  N    ] sys-auth/elogind-255.24
+[ebuild  N    ] sys-apps/dbus-1.16.6
+[ebuild  N    ] sys-auth/polkit-128-r1"
 for name in sys-devel/gcc-16.1.0 llvm-runtimes/compiler-rt-22.1.0 llvm-core/llvm-22.1.0 media-libs/mesa-26.2.4 dev-lang/rust-1.101.0 \
-  dev-lang/python-3.14.2 x11-libs/gtk+-3.24.51 virtual-heavy/thing-1 media-libs/alsa-library-suite-1; do
+  dev-lang/python-3.14.2 x11-libs/gtk+-3.24.51 virtual-heavy/thing-1 media-libs/alsa-library-suite-1 \
+  sys-apps/systemd-258.2 sys-auth/polkit-heavy-1; do
   check "$name is refused" 1 "$OLD" "$(source_of "$name")"
 done
 check "a rebuilt package is refused" 1 "$OLD" "$BINARY
